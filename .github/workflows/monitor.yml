@@ -17,7 +17,7 @@ on:
         default: check
 
 concurrency:
-  group: citas-monitor
+  group: vithas-query
   cancel-in-progress: false
 
 permissions:

@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Bot de Telegram de citas-monitor: cada familiar da de alta sus propias vigilancias.
+"""Bot de Telegram de vithas-query: cada familiar da de alta sus propias vigilancias.
 
 Un solo proceso hace dos cosas:
   - escucha al bot (getUpdates, sin abrir puertos) y lleva el asistente

@@ -1,12 +1,16 @@
-# Lo arranca y lo reinicia systemd (citas-monitor.service): ver instalar.sh.
+# Se despliega con `app deploy` (appd, en el host); Docker lo mantiene vivo.
 services:
   bot:
     build: .
-    image: citas-monitor
-    container_name: citas-monitor
+    image: vithas-query
     env_file: .env
     # Tu usuario (debuti), para que data/ no quede como root.
     user: "1000:1000"
     volumes:
       - ./data:/data
-    restart: "no"
+    restart: unless-stopped
+    deploy:
+      resources:
+        limits:
+          cpus: "0.5"
+          memory: 256M

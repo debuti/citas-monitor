@@ -1,4 +1,4 @@
-# citas-monitor
+# vithas-query
 
 Vigila la agenda de médicos de **Vithas**, **Quirónsalud** y **Viamed** (con un hospital y un seguro
 concretos) y avisa por **Telegram** en cuanto aparecen huecos para reservar. Una sola
@@ -112,14 +112,8 @@ A partir de ahí busca cada 10 minutos y escribe en cada búsqueda.
 
 ## Bot para la familia
 
-Sin Docker: `./run.sh` lo arranca desacoplado (log en `data/bot.log`, pid en
-`data/bot.pid`) y no hace nada si ya corre; `.tg-service` hace que el bot de Telegram
-lo lance en el contenedor del agente. Para reiniciar: `kill $(cat data/bot.pid); ./run.sh`.
-
-### Modo anterior (Docker + systemd)
-
 `bot.py` deja que cada familiar se apunte sus propias vigilancias desde Telegram, sin
-tocar ninguna configuración. Corre en un contenedor Docker siempre encendido que
+tocar ninguna configuración. Corre en su propio contenedor Docker siempre encendido que
 también hace las búsquedas cada 10 minutos, así que **sustituye al workflow de GitHub
 Actions** (apágalo al ponerlo en marcha para que no lleguen avisos dobles).
 
@@ -143,15 +137,13 @@ Las vigilancias de los usuarios y lo ya avisado se guardan en `data/` (SQLite y
 caídas, reinicios y reconstrucciones. `monitor_config.json` no se usa en este modo;
 todas las vigilancias se dan de alta desde el bot.
 
-Instalación en la máquina Linux con Docker:
+Despliegue (Docker Compose, `restart: unless-stopped`):
 ```bash
 cp .env.example .env    # pon TELEGRAM_BOT_TOKEN y ADMIN_CHAT_ID
-./instalar.sh           # servicio de usuario, sin sudo (necesita grupo docker y linger)
-journalctl --user -u citas-monitor -f
+app deploy              # o, en cualquier otra máquina: docker compose up -d --build
+app logs 100            # o: docker compose logs -f
 ```
-`instalar.sh` instala `citas-monitor.service`, que lanza `docker compose up` cuando
-arranca Docker y lo vuelve a lanzar si se cae. Para actualizar tras un `git pull`:
-`systemctl --user restart citas-monitor` (reconstruye la imagen).
+Para actualizar tras un `git pull`, otro `app deploy` (reconstruye la imagen).
 
 ## Qué médicos vigilar (`MONITOR_CONFIG`)
 
